@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 기본 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 삼다수 블루 테마 */
+:root {
+  --samdasoo-blue: #00aeef;
+  --samdasoo-light: #e8f8ff;
+  --samdasoo-dark: #0088bb;
+}
+
+/* 버튼 호버 상태 */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* 카드 스타일 */
+.card {
+  @apply rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md;
+}
+
+/* 입력 필드 스타일 */
+input,
+textarea,
+select {
+  @apply rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+/* 배지 스타일 */
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* 접근성 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 포커스 스타일 */
+*:focus-visible {
+  outline: 2px solid var(--samdasoo-blue);
+  outline-offset: 2px;
+}
