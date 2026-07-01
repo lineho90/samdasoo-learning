@@ -18,8 +18,8 @@ export { deleteCourse } from './course/deleteCourse'
 /**
  * Progress 관련 함수
  */
-// export { startCourse } from './progress/startCourse'
-// export { updateProgress } from './progress/updateProgress'
+export { startCourse } from './progress/startCourse'
+export { updateProgress } from './progress/updateProgress'
 
 /**
  * Quiz 관련 함수
