@@ -29,7 +29,7 @@ export { submitQuiz } from './quiz/submitQuiz'
 /**
  * Admin 관련 함수
  */
-// export { getEnrollmentOverview } from './admin/getEnrollmentOverview'
+export { getEnrollmentOverview } from './admin/getEnrollmentOverview'
 
 /**
  * Notice 관련 함수 (Optional)
