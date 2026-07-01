@@ -11,9 +11,9 @@ setGlobalOptions({ region: 'asia-northeast3' })
 /**
  * Course 관련 함수
  */
-// export { createCourse } from './course/createCourse'
-// export { updateCourse } from './course/updateCourse'
-// export { deleteCourse } from './course/deleteCourse'
+export { createCourse } from './course/createCourse'
+export { updateCourse } from './course/updateCourse'
+export { deleteCourse } from './course/deleteCourse'
 
 /**
  * Progress 관련 함수
