@@ -32,6 +32,11 @@ export { submitQuiz } from './quiz/submitQuiz'
 export { getEnrollmentOverview } from './admin/getEnrollmentOverview'
 
 /**
+ * Certificate 관련 함수 (Optional)
+ */
+export { issueCertificate } from './certificate/issueCertificate'
+
+/**
  * Notice 관련 함수 (Optional)
  */
 // export { createNotice } from './notice/createNotice'
