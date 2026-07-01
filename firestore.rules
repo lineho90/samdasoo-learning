@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========================================
+    // 헬퍼 함수
+    // ========================================
+
+    // 현재 사용자의 데이터인지 확인
+    function isCurrentUser(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // 관리자인지 확인
+    function isAdmin() {
+      return request.auth != null &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // 학습자인지 확인
+    function isLearner() {
+      return request.auth != null &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'learner';
+    }
+
+    // ========================================
+    // Users Collection
+    // ========================================
+
+    match /users/{uid} {
+      // 자신의 정보만 읽기 가능
+      allow read: if isCurrentUser(uid);
+
+      // 쓰기는 Functions 경유만 허용 (Rules에서 금지)
+      allow write: if false;
+    }
+
+    // ========================================
+    // Courses Collection
+    // ========================================
+
+    match /courses/{courseId} {
+      // 모든 인증 사용자가 읽기 가능 (활성 강의는 클라이언트에서 필터링)
+      allow read: if request.auth != null;
+
+      // 쓰기는 Functions 경유만 허용 (Rules에서 금지)
+      allow write: if false;
+    }
+
+    // ========================================
+    // Progress (users/{uid}/progress/{courseId})
+    // ========================================
+
+    match /users/{uid}/progress/{courseId} {
+      // 자신의 진도만 읽기 가능
+      allow read: if isCurrentUser(uid);
+
+      // 쓰기는 Functions 경유만 허용 (Rules에서 금지)
+      allow write: if false;
+    }
+
+    // ========================================
+    // Notices Collection
+    // ========================================
+
+    match /notices/{noticeId} {
+      // 모든 인증 사용자가 읽기 가능
+      allow read: if request.auth != null;
+
+      // 쓰기는 Functions 경유만 허용 (Rules에서 금지)
+      allow write: if false;
+    }
+
+    // ========================================
+    // 기타 경로 거부
+    // ========================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
