@@ -24,7 +24,7 @@ export { updateProgress } from './progress/updateProgress'
 /**
  * Quiz 관련 함수
  */
-// export { submitQuiz } from './quiz/submitQuiz'
+export { submitQuiz } from './quiz/submitQuiz'
 
 /**
  * Admin 관련 함수
